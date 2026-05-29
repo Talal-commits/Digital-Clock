@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+</head>
+<body style="background-color: rgb(24, 24, 24); text-align: center; font-family: 'Times New Roman', Times, serif;">
+    <div id="canvas">
+        <div id="heading" style="color: white; padding: 20px; font-size: x-large;">DIGITAL CLOCK</div>
+        <div id="display" style="height: 180px; background: rgb(0, 221, 255); max-width: 40%; border-radius: 10px; margin-left: auto; margin-right: auto;">
+            <div id="time" style="font-size: 100px;"></div>
+            <hr color="black" style="max-width: 80%;">
+            <div id="date" style="font-size: 30px;"></div>
+        </div>
+    </div>
+</body>
+<script>
+    setInterval(function(){
+        let mydate = new Date();
+
+        const hours = mydate.getHours();
+        const minutes = mydate.getMinutes();
+        const seconds = mydate.getSeconds();
+        const presentday = mydate.getDay();
+        const presentmonth = mydate.getMonth();
+        const presentyear = mydate.getFullYear();
+
+        const time = document.getElementById('time');
+        time.innerHTML = `${hours}:${minutes}:${seconds}`;
+
+        const date = document.getElementById('date');
+        date.innerHTML = `${presentday} / ${presentmonth} / ${presentyear}`;
+    }, 1000)
+</script>
+</html>
